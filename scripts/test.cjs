@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
 const source=fs.readFileSync(__dirname+'/../index.html','utf8')
-const fn=new Function(source.slice(source.indexOf('function investigate('),source.indexOf('function askAgent('))+';return investigate')()
+const fn=new Function(source.slice(source.indexOf('function investigate('),source.indexOf('const sessionKey'))+';return investigate')()
 function run(now,prev,opts={}){
  const rows=[prev,now].flatMap((period,p)=>period.map(([group,a,b=0,ad])=>({p,row:[group],a,b,ad,day:0})))
  const sum=(p,i)=>p.reduce((s,a)=>s+a[i],0)
