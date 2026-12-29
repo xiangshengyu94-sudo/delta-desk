@@ -1,8 +1,20 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="description" content="Explore period-over-period changes, compare segments and break down ad revenue. Open a spreadsheet directly in your browser."><meta property="og:title" content="Delta Desk | What drove the change?"><meta property="og:description" content="A browser-based dashboard for exploring metric changes. Try the fictional ad revenue example or use your own spreadsheet."><meta property="og:image" content="https://xiangshengyu94-sudo.github.io/delta-desk/preview.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'"><title>Delta Desk | Explore changes in your metrics</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="description" content="Explore period-over-period changes, compare segments and break down ad revenue. Open a spreadsheet directly in your browser."><meta property="og:title" content="Delta Desk | What drove the change?"><meta property="og:description" content="A local analysis agent for exploring metric changes. Try the fictional ad revenue example or use your own spreadsheet."><meta property="og:image" content="https://raw.githubusercontent.com/xiangshengyu94-sudo/delta-desk/main/preview.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'"><title>Delta Desk | Autonomous Data Analysis Agent</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18233e;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header{background:white;border-bottom:1px solid #dde2ee}main,.bar{max-width:1216px;padding:0 32px;margin:auto}.bar,.row,.tools,.tabs{display:flex;align-items:center;gap:12px}.bar{height:76px}.space{flex:1}.logo{font-size:22px;font-weight:800;letter-spacing:1px}.logo small{letter-spacing:2px;font:700 11px Arial;color:#77829a;margin-left:10px}button,select,input,.btn{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #dce1eb;border-radius:9px;padding:9px 14px;max-width:100%}button:hover,.btn:hover,select:hover{border-color:#6578ef;background:#f3f5ff;color:#304cd8}.primary{background:#3655e9;color:white;border-color:#3655e9;font-weight:600}.primary:hover{background:#2342d3;color:white}.plain{background:none;border:0;padding:7px}.muted,small{color:#707c95;font-size:12px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.7px}h2{font-size:17px}.head{padding:28px 0 18px}.tools,.row{flex-wrap:wrap}.tools{gap:8px}.badge,.chip{border-radius:6px;padding:4px 9px;font-size:12px;background:#e7ebff;color:#3453d7}.grid{display:grid;grid-template-columns:1.66fr 1fr;gap:18px}section,aside,dialog{border:1px solid #e0e5ef;border-radius:17px;background:white;padding:22px 25px;min-width:0;box-shadow:0 3px 8px #15255003}aside{background:linear-gradient(120deg,#18244a,#202e59);color:white;border:0;display:flex;flex-direction:column;gap:15px;position:relative;overflow:hidden}aside:before{content:'';position:absolute;width:320px;height:320px;right:-190px;top:-196px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#91a9ff24 9px 10px);pointer-events:none}aside p{line-height:1.55;color:#f2f4ff;font-size:15px;overflow-wrap:anywhere}aside h2{color:#c4d1ff;font-size:14px}aside button{background:#ffffff10;border-color:#ffffff35;color:white;font-size:13px}aside .active{background:#c2efa3;color:#172545}aside .row:last-child{margin-top:auto}strong{font:650 37px/1.3 "Segoe UI",sans-serif;letter-spacing:-1px}.down{color:#cf4646}.up{color:#008674}.pill{padding:4px 9px;border-radius:6px;font-weight:600;background:#ffedec}.pill.up{background:#e0f7ef}.chart{width:100%;display:block;overflow:visible;margin-top:8px}.block{margin-top:18px}.tabs{gap:5px;flex-wrap:wrap}.tabs button{font-size:13px;border:0;background:none;color:#64708b;padding:7px 12px}.tabs .active{background:#eaf0ff;color:#304edb;font-weight:bold}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;margin-top:16px;font-size:14px}td,th{padding:12px;border-bottom:1px solid #edf0f6}th{background:#f6f8fc;font-size:12px;color:#68748e;font-weight:500}td:first-child,th:first-child{text-align:left;max-width:230px;text-overflow:ellipsis;overflow:hidden}tbody tr:hover{background:#f7f9ff}tbody tr{cursor:pointer}td:last-child{color:#3756de;font-size:12px}.track{position:relative;height:16px;background:linear-gradient(90deg,transparent 49.6%,#ced6e7 49.6% 50.4%,transparent 50.4%);min-width:110px}.track b{position:absolute;height:9px;top:4px;border-radius:3px}.factors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.factor{background:#f6f8fc;padding:14px;border-radius:11px}.factor b{font-size:20px;display:block;margin:5px 0}dialog{width:min(520px,94vw);color:inherit}dialog::backdrop{background:#121b3f66}dialog label{display:block;margin:12px 0}dialog select,dialog input{display:block;width:100%;margin-top:4px}footer{padding:24px 0 40px;text-align:center}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#182342;color:white;border-radius:10px;padding:12px 20px;z-index:10}#toast:empty{display:none}body.drag:after{content:'Drop to import CSV or Excel';position:fixed;inset:12px;display:grid;place-items:center;background:#f4f6fafa;border:3px dashed #3655e9;color:#3655e9;font-size:24px;pointer-events:none}textarea{width:100%;height:180px}#source{overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}
 @media(max-width:920px){.grid{grid-template-columns:1fr}.factors{grid-template-columns:1fr 1fr}.head{align-items:start;flex-direction:column}.head .space{display:none}}@media(max-width:620px){main,.bar{padding:0 12px}.bar{gap:5px;height:64px}.logo small,.hide{display:none}section,aside{padding:16px}button,select,.btn{padding:8px;font-size:13px}.row{gap:8px}strong{font-size:29px}.chart{min-height:125px}.factor{padding:8px}.factor b{font-size:16px}}@media print{header,button,select,footer,.tools{display:none!important}section,aside{break-inside:avoid}body{background:white;print-color-adjust:exact}.grid{display:block}aside{margin-top:14px}}
-@media(max-width:620px){.logo{font-size:16px;letter-spacing:0}.bar{gap:4px}.tools{max-width:100%}}aside p{font-size:14px}</style>
+@media(max-width:620px){.logo{font-size:16px;letter-spacing:0}.bar{gap:4px}.tools{max-width:100%}}aside p{font-size:14px}
+.agent{margin-bottom:18px;border-top:3px solid #3655e9;padding-bottom:12px}
+.agent small{font-weight:700;letter-spacing:1px;color:#4258bb}
+.mark{background:#354fd9;color:white;border-radius:9px;padding:2px 9px;font-size:17px}
+.query{margin-top:14px}.query input{cursor:text;flex:1;min-width:155px}
+.hints{margin:9px 0 15px;gap:7px}.hints button{padding:4px 10px;font-size:12px;color:#3449ac}
+.findings{display:grid;grid-template-columns:1.75fr 1fr;gap:24px;background:#f2f5ff;border-radius:12px;padding:17px 20px;margin-bottom:8px;overflow-wrap:anywhere}
+.findings>div+div{border-left:1px solid #ccd6f8;padding-left:20px}
+.findings h2{font-size:20px;margin:3px 0}.findings p{color:#354462;margin-top:4px}.findings button{margin-top:12px;color:#304edb;padding:6px 12px}
+.agent details{max-width:100%;overflow-wrap:anywhere;color:#465679;font-size:13px}.agent summary{cursor:pointer;font-weight:600}.agent li{margin-bottom:5px}
+@media(max-width:760px){.findings{grid-template-columns:1fr;gap:12px}.findings>div+div{border:0;padding:0}.agent h2{font-size:16px}.agent{padding:12px}.query button{flex:auto}}
+@media print{.query,.hints{display:none}}
+</style>
 <header><div class="bar"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#3655e9"/><path d="M6 26L17 7h5L11 26Z" fill="white"/><path d="M15 26l8-14 8 14Z" fill="#c3f99f"/></svg><div class="logo">Delta Desk</div><div class="space"></div><span class="muted hide">● Processed on this device</span><button class="plain" onclick="help()">Help</button><button class="primary" onclick="$('file').click()">＋ Import data</button><input hidden type="file" id="file" accept=".csv,.tsv,.xlsx,.txt"></div></header>
 <main id="app">Loading sample data…</main><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
@@ -20,14 +32,198 @@ let h=data[0].map(x=>String(x??'').trim()),r=[],ds=new Set
 for(let row of data.slice(1)){let t=date(row[d]);if(Number.isFinite(t)){r.push([t,row]);ds.add(t)}}
 if(ds.size<2)throw Error('Choose a date column with at least two distinct dates.')
 let z=Math.max(...ds),span=z-Math.min(...ds)+1
-H=h;R=r;D=d;M=m;B=-1;source=title;sample=s;Z=z;N=span>=14?7:Math.floor(span/2);A=Z-N;if(!Array.from(ds).some(t=>t<=A&&t>A-N)){N=1;A=Math.max(...Array.from(ds).filter(t=>t<Z))}filters=[];all=false;invalid=data.length-1-r.length
+resetAgent();H=h;R=r;D=d;M=m;B=-1;source=title;sample=s;Z=z;N=span>=14?7:Math.floor(span/2);A=Z-N;if(!Array.from(ds).some(t=>t<=A&&t>A-N)){N=1;A=Math.max(...Array.from(ds).filter(t=>t<Z))}filters=[];all=false;invalid=data.length-1-r.length
 nums=h.flatMap((x,i)=>i!=d&&r.slice(0,500).filter(([,a])=>String(a[i]??"").trim()).every(([,a])=>Number.isFinite(num(a[i])))&&r.slice(0,500).some(([,a])=>Number.isFinite(num(a[i])))||i==m?[i]:[])
 dims=h.flatMap((x,i)=>i!=d&&!/week_start|^date$|日期/i.test(x)&&(!nums.includes(i)||/id$|版本|version|分组/i.test(x))?[i]:[])
 dim=dims.find(i=>h[i]=='country')??dims[0]??-1;render()
 }
-function change(){filters=[];all=false;render()}
-function drill(j){if(dim<0)return;filters.push([dim,records[j].key]);let choices=dims.filter(i=>!filters.some(f=>f[0]==i));dim=choices.find(i=>{let seen=new Set;return R.some(([t,r])=>((t<=A&&t>A-N)||(t<=Z&&t>Z-N))&&filters.every(([k,v])=>(String(r[k]??"").trim()||"(blank)")==v)&&seen.add(r[i]).size>1)})??choices[0]??-1;all=false;render()}
+function change(){resetAgent();filters=[];all=false;render()}
+function drill(j){resetAgent();if(dim<0)return;filters.push([dim,records[j].key]);let choices=dims.filter(i=>!filters.some(f=>f[0]==i));dim=choices.find(i=>{let seen=new Set;return R.some(([t,r])=>((t<=A&&t>A-N)||(t<=Z&&t>Z-N))&&filters.every(([k,v])=>(String(r[k]??"").trim()||"(blank)")==v)&&seen.add(r[i]).size>1)})??choices[0]??-1;all=false;render()}
+// Autonomous investigation. Each step compares candidate partitions of the current scope.
+let investigation, agentQuestion='', agentGoal='drivers', preferred=-1
+function resetAgent(){agentQuestion='';agentGoal='drivers';preferred=-1}
+function investigate({rows,fields,groupKey,label,ratio,currency,current,previous,delta,n,warning,factors,goal,first}){
+  const log=[], path=[], evidence=[], out={log,path,evidence,action:'',title:''}
+  const show=v=>v.toLocaleString('en-US',{maximumFractionDigits:ratio?7:Math.abs(v)<.01?6:2})
+  const sign=v=>(v>0?'+':'')+show(v)
+  const stop=(title,action)=>Object.assign(out,{title,action})
+  log.push('Validated '+rows.length.toLocaleString()+' usable records across the two windows.')
+  if(warning)return stop('Check data coverage first','Resolve missing dates or invalid rows before assigning contributions. See the coverage warning above.')
+  if(delta==null||!Number.isFinite(delta))return stop('This metric is undefined','Check the denominator for both periods or change the formula.')
+  if(ratio&&rows.some(r=>r.b<0))return stop('Negative denominator values found','Check the formula. The segment comparison requires nonnegative weights.')
+  const dir=Math.sign(delta), zero=Math.abs(delta)<1e-10*Math.max(1,Math.abs(current),Math.abs(previous))
+  const sums=[0,0],daily=[Array(n).fill(0),Array(n).fill(0)]
+  for(const r of rows){sums[r.p]+=r.b;daily[r.p][r.day]+=r.a}
+  const contribution=(a,b)=>ratio?b/sums[1]-a/sums[0]:b-a
+  const dailyChange=daily[1].map((v,i)=>contribution(daily[0][i],v))
+  const peak=dailyChange.reduce((j,v,i)=>Math.abs(v)>Math.abs(dailyChange[j])?i:j,0)
+  const aligned=dailyChange.filter(v=>v*dir>0).length
+  log.push('Compared '+n+' aligned day pairs. The largest absolute contribution was on day '+(peak+1)+' ('+sign(dailyChange[peak])+').')
+  if(!zero)evidence.push(aligned+' of '+n+' daily contributions moved in the same direction as the total.')
+  let pool=rows,remaining=fields.slice(0,32),parent=delta
+  if(fields.length>32)log.push('Search limited to the first 32 dimensions.')
+  if(first>=0&&!remaining.includes(first)&&fields.includes(first))remaining.unshift(first)
+  for(let round=0;round<3&&remaining.length;round++){
+    const candidates=[]
+    for(const i of remaining){
+      const groups=new Map()
+      for(const r of pool){
+        const k=groupKey(r.row,i)
+        if(!groups.has(k))groups.set(k,{i,k,v:[0,0],days:[new Set(),new Set()]})
+        const g=groups.get(k)
+        g.v[r.p]+=r.a;g.days[r.p].add(r.day)
+        if(groups.size>250)break
+      }
+      if(groups.size>250||groups.size<2){log.push(label(i)+' skipped ('+(groups.size>250?'over 250 groups':'constant')+').');continue}
+      let check=0,mass=0
+      for(const g of groups.values()){g.c=contribution(...g.v);check+=g.c;mass+=Math.abs(g.v[0])}
+      if(Math.abs(check-parent)>1e-7*Math.max(1,Math.abs(parent)))return stop('Group totals do not reconcile','Check the input scale and formula before using the report.')
+      let best=null
+      for(const g of groups.values()){
+        const effect=zero?Math.abs(g.c):g.c*dir
+        if(effect<=1e-10)continue
+        const base=mass?Math.abs(g.v[0])/mass:0
+        g.score=effect-Math.abs(parent)*base*(round?1:.75)
+        if(!best||g.score>best.score)best=g
+      }
+      if(best){candidates.push(best);log.push('Step '+(round+1)+' · '+label(i)+' ('+groups.size+' groups) · '+best.k+' '+sign(best.c)+' · totals reconciled.')}
+    }
+    const best=!round&&first>=0?candidates.find(g=>g.i===first):candidates.sort((a,b)=>b.score-a.score)[0]
+    if(!best||round&&best.score<Math.abs(parent)*.08){log.push('Stopped because no further split met the concentration threshold.');break}
+    path.push(best)
+    pool=pool.filter(r=>groupKey(r.row,best.i)===best.k)
+    remaining=remaining.filter(i=>i!==best.i)
+    parent=best.c
+    if(best.days.some(d=>d.size<n)){
+      log.push('Stopped at incomplete segment coverage.')
+      return stop(best.k+' has gaps in its time series','Check whether this group entered or exited the dataset, or whether reporting failed. Missing rows can look like a real shift.')
+    }
+    if(zero)break
+  }
+  const leaf=path.at(-1)
+  if(zero){
+    if(leaf)evidence.push(leaf.k+' contributed '+sign(leaf.c)+' and the other groups together contributed '+sign(-leaf.c)+'.')
+    return stop(leaf?'Offsetting changes left the total flat':'No net movement detected',leaf?'Review the groups moving in opposite directions.':'Compare a longer period or another metric.')
+  }
+  if(ratio&&leaf)evidence.push('Each group uses the full period denominator. Contributions are in ratio units.')
+  const scope=path.map(g=>g.k).join(' → ')
+  out.title=leaf&&currency?scope+' accounted for '+(100*leaf.c/delta).toFixed(1)+'% of the net '+(delta<0?'decline':'increase')+' ('+sign(leaf.c)+' USD)':leaf?scope+' contributed '+sign(leaf.c)+(ratio?' to the ratio':' to the total'):'The metric '+(delta>0?'rose':'fell')+' by '+show(Math.abs(delta))
+  if(leaf){
+    evidence.push('Excluding that segment’s contribution leaves '+sign(delta-leaf.c)+' of the net change ('+sign(delta)+').')
+    if(Math.abs(delta-leaf.c)<1e-10)evidence[evidence.length-1]='This segment accounts for the entire net change.'
+  }
+  out.action='Compare the largest daily movement with release dates and reporting changes before acting.'
+  if(!ratio&&pool.every(r=>r.ad&&r.ad.every(v=>Number.isFinite(v)&&v>=0))){
+    const f=[[0,0,0,0],[0,0,0,0]]
+    for(const r of pool)r.ad.forEach((v,i)=>f[r.p][i]+=v)
+    if(f.every(([q,m,i])=>q>0&&m>0&&i>0)){
+      const a=f.map(([q,m,i,y])=>[q,m/q,i/m,y/i])
+      let prior=f[0][3]
+      const impacts=a[0].map((_,i)=>{
+        const next=a[1].slice(0,i+1).concat(a[0].slice(i+1)).reduce((u,v)=>u*v,1)
+        const diff=next-prior;prior=next;return diff
+      })
+      const names=['Request volume','Fill rate','Show rate','eCPM']
+      const j=impacts.reduce((k,v,i)=>dir*v>dir*impacts[k]?i:k,0)
+      log.push('Within '+(scope||'the selected scope')+' · '+impacts.map((v,i)=>names[i]+' '+sign(v)).join(' · ')+' USD.')
+      evidence.push(names[j]+' had the largest impact in that direction within this scope ('+sign(impacts[j])+' USD, sequential estimate).')
+      out.action=['Compare active users and requests per user to separate audience size from ad frequency.','Check demand availability and floor-price changes for the affected inventory.','Compare load failures and timeouts between matched requests and impressions.','Check bid floors and buyer demand within the affected inventory.'][j]
+      if(j===3){
+        const cells=new Map()
+        for(const r of pool){
+          const k=JSON.stringify(fields.map(i=>groupKey(r.row,i)))
+          if(!cells.has(k))cells.set(k,[[0,0],[0,0]])
+          let cell=cells.get(k)[r.p];cell[0]+=r.ad[2];cell[1]+=r.a
+        }
+        if([...cells.values()].every(c=>c.every(v=>v[0]>0))){
+          let fixed=0
+          for(const [[i,y],[k]] of cells.values())fixed+=k*y/i
+          const mix=fixed-f[1][2]*a[0][3],price=f[1][3]-fixed
+          log.push('Held previous prices fixed across '+cells.size+' matched groups at current impressions. Mix '+sign(mix)+' USD, within-group pricing '+sign(price)+' USD.')
+          evidence.push('At current volume, the impression mix contributed '+sign(mix)+' USD and within-group prices contributed '+sign(price)+' USD.')
+          if(Math.abs(mix)>Math.abs(price))out.action='Review where impressions shifted between high- and low-paying groups before changing bid floors.'
+        }else log.push('Skipped the price versus mix check because groups did not match across periods.')
+      }
+    }
+  }
+  if(goal==='timing'){
+    out.title='Day '+(peak+1)+' contributed '+sign(dailyChange[peak])+' to the change'
+    evidence.unshift('The largest absolute movement occurred on '+iso(Z-n+1+peak)+' versus '+iso(A-n+1+peak)+'.')
+  }
+  return out
+}
+
+function askAgent(){
+ const q=$('ask').value.trim(),s=q.toLowerCase()
+ const fail=t=>{$('askError').textContent=t}
+ if(!s)return fail('Ask about a change, a metric, or the biggest daily movement.')
+ const match=t=>s.includes(String(t).toLowerCase().replaceAll('_',' '))||s.includes(String(t).toLowerCase())
+ const measure=nums.filter(i=>!dims.includes(i)&&(match(H[i])||match(nameOf(i))))
+ if(/ad revenue|广告收入/.test(s)&&H.includes('ad_revenue_usd')&&!measure.length)measure.push(H.indexOf('ad_revenue_usd'))
+ if(/profit|sales|orders|利润|销售|订单/.test(s)&&!measure.length)return fail('I could not match that metric. Select its column above and ask “Explain the change”.')
+ const groupMatches=[]
+ for(const i of dims){
+   if(!/country|platform|ad_source|ad_format|region|channel|market|国家|渠道|平台/i.test(H[i]))continue
+   const values=new Set(R.map(([,r])=>String(r[i]??'').trim()))
+   for(const k of values){
+     if(k.length<2||!/[a-z]/i.test(k)||['us','in','it','on','no','is','by','to','or','as','at'].includes(k.toLowerCase())&&(!q.includes(k)||k!==k.toUpperCase()))continue
+     if(k.toLowerCase()==='us'&&!/\bUS\b/.test(q))continue
+     const pos=(' '+s.replace(/[?,!。]/g,' ')+' ').indexOf(' '+k.toLowerCase()+' ')
+     if(pos>=0)groupMatches.push([i,k])
+   }
+ }
+ if(new Set(groupMatches.map(([i])=>i)).size!==groupMatches.length)return fail('Select one value per dimension using the breakdown table.')
+ const focus=dims.filter(i=>match(H[i])||match(nameOf(i))).sort((a,b)=>nameOf(b).length-nameOf(a).length)[0]
+ const period=s.match(/(?:last|past|最近|过去)\s*(\d+)\s*(?:days?|天)/)
+ if(/forecast|predict|tomorrow|next week|预测|下周|yesterday|month|quarter|\d{4}-\d{2}-|\d+ weeks/.test(s))return fail('I compare historical periods. Set specific dates in the date selector first.')
+ if(!/why|what|which|when|change|drop|rise|explain|driver|investigate|analy[sz]e|原因|变化|下降|增长|哪天|分析|为什么/.test(s)&&!measure.length&&focus==null)return fail('Try “Explain the change” or “Which day changed most?”')
+ if(/revenue|收入/.test(s)&&!measure.length){
+   const rev=nums.filter(i=>/revenue|收入/i.test(H[i]))
+   if(rev.length!==1)return fail('Choose a specific revenue column first.')
+   measure.push(rev[0])
+ }
+ if(measure.length>1)return fail('Choose one metric or set a ratio with Formula.')
+ if(/ecpm|fill rate|show rate|ctr|点击率/.test(s)&&!measure.length)return fail('Use Formula to select a rate, then ask about the selected metric.')
+ let n=period?Number(period[1]):/last week|past week|上周/.test(s)?7:null
+ if(n!==null&&(n<1||n>366))return fail('Choose a window of 1 to 366 days.')
+ if(n){N=n;A=Z-N}
+ if(measure.length){M=measure[0];B=-1}
+ for(const [i,k] of groupMatches){filters=filters.filter(([j])=>i!==j);filters.push([i,k])}
+ if(filters.some(([i])=>i===dim))dim=dims.find(i=>!filters.some(([j])=>i===j))??-1
+ preferred=focus??-1
+ agentGoal=/when|which day|daily|哪天|何时/.test(s)?'timing':'drivers'
+ agentQuestion=q;render()
+}
+function applyPath(){
+ for(const {i,k} of investigation.path)filters.push([i,k])
+ dim=dims.find(i=>!filters.some(([j])=>i===j))??-1
+ resetAgent();all=false;render()
+}
+function saveInvestigation(){
+ const a=document.createElement('a')
+ a.download='Delta-investigation-'+iso(Z)+'.txt'
+ a.href=URL.createObjectURL(new Blob([investigation.text],{type:'text/plain;charset=utf-8'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function agentPanel(params){
+ const r=investigation=investigate({...params,currency:B<0&&/usd/i.test(H[M])})
+ const scope=[nameOf(M)+(B<0?'':' / '+nameOf(B)),range(Z)+' vs. '+range(A),...filters.map(([i,k])=>nameOf(i)+' = '+k)].join(' · ')
+ const steps=r.path.map(g=>nameOf(g.i)+' = '+g.k+' ('+signed(g.c)+')')
+ r.text=['Delta Desk | Autonomous Data Analysis Agent',sample?'Simulated data':source,scope,'Previous '+fmt(params.previous)+' → Current '+fmt(params.current),r.title,...steps,...r.evidence,'Next check: '+r.action,'Investigation log',...r.log,'Observational analysis. Contributions do not establish causation.'].join('\n')
+ return `<section class="agent">
+ <div class="row"><span class="mark">✦</span><h2>Autonomous Data Analysis Agent</h2><div class="space"></div><span class="badge">Local · Rule-based</span></div>
+ <form class="row query" onsubmit="event.preventDefault();askAgent()"><input id="ask" maxlength="240" aria-label="Ask about changes" value="${esc(agentQuestion)}" placeholder="What drove the change?"><button class="primary">Investigate →</button></form>
+ <div id="askError" role="status" class="down"></div>
+ <div class="row hints"><button onclick="resetAgent();render()">Find drivers</button><button onclick="resetAgent();agentGoal='timing';render()">Find biggest day</button><span class="muted">Uses selected dates and filters · Click a table row to filter a group.</span></div>
+ <div class="findings"><div><small>FINDING · ${esc(nameOf(M)+(B<0?'':' / '+nameOf(B)))}</small><h2>${esc(r.title)}</h2>
+ ${r.evidence.map(e=>'<p>'+esc(e)+'</p>').join('')}</div><div><small>NEXT CHECK</small><p>${esc(r.action)}</p>
+ ${steps.length?'<button onclick="applyPath()">Inspect segment →</button>':''}</div></div>
+ <div class="row"><details><summary>Investigation log · ${r.log.length} checks</summary><ol>${r.log.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol></details><div class="space"></div><button class="plain" onclick="saveInvestigation()">↓ Save report</button></div></section>`
+}
+
+
 function render(){
+const observations=[]
 let total=[[0,0],[0,0]],days=[new Map,new Map],groups=new Map,missing=0,cols=['ad_requests','matched_requests','impressions','ad_revenue_usd'].map(k=>H.indexOf(k)),funnel=M==cols[3]&&B<0&&cols.every(i=>i>=0),f=[[0,0,0,0],[0,0,0,0]]
 let key=(r,i)=>String(r[i]??'').trim()||'(blank)'
 for(let [t,r] of R){
@@ -38,7 +234,7 @@ let k=dim<0?'All':key(r,dim)
 if(!groups.has(k))groups.set(k,[[0,0],[0,0]])
 if(!days[p].has(t))days[p].set(t,[0,0])
 for(let v of [total[p],days[p].get(t),groups.get(k)[p]]){v[0]+=a;v[1]+=b}
-if(funnel)cols.forEach((c,i)=>f[p][i]+=num(r[c]))
+observations.push({p,row:r,a,b,day:t-(p?Z:A)+N-1,ad:funnel?cols.map(c=>num(r[c])):null});if(funnel)cols.forEach((c,i)=>f[p][i]+=num(r[c]))
 }
 let [x,y]=total.map((v,i)=>days[i].size?value(v):null),delta=x==null||y==null?null:y-x,metric=nameOf(M)+(B<0?'':' / '+nameOf(B)),unit=/usd/i.test(H[M])&&B<0?'$':'',warn=days[0].size<N||days[1].size<N||missing||invalid
 records=Array.from(groups,([key,[a,b]])=>({key,a:days[0].size?value(a):null,b:days[1].size?value(b):null,c:delta==null?null:B<0?b[0]-a[0]:b[0]/total[1][1]-a[0]/total[0][1]})).sort((a,b)=>Math.abs(b.c)-Math.abs(a.c))
@@ -52,12 +248,13 @@ if(delta){extra='按漏斗顺序拆解，'+['请求量','填充率','展示率',
 }
 let context=filters.map(([i,v])=>H[i]+'='+v).join(', '),scope=context?context+' · ':''
 summary=english?scope+range(Z)+' vs. '+range(A)+'. '+metric+(delta==null?' has insufficient data for comparison.':(delta<0?' fell':delta>0?' rose':' remained unchanged')+' from '+unit+fmt(x)+' to '+unit+fmt(y)+(x?' ('+pct(y,x)+')':'')+'.')+(lead&&dim>=0&&records.length>1?' By '+nameOf(dim).toLowerCase()+', '+lead.key+' contributed the most to the '+(delta<0?'decline':'increase')+' ('+signed(lead.c)+(unit?' USD':'')+').'+(offset?' '+offset.key+' partly offset the change ('+signed(offset.c)+').':''):'')+enExtra:scope+range(Z)+'，对比 '+range(A)+'，'+zhName(M)+(B<0?'':' / '+zhName(B))+'从 '+unit+fmt(x)+' 变为 '+unit+fmt(y)+'（'+pct(y,x)+'）。'+(lead&&dim>=0&&records.length>1?'按'+zhName(dim)+'拆分，'+lead.key+' 对'+(delta<0?'下降':'增长')+'贡献最大（'+signed(lead.c)+'）。'+(offset?offset.key+' 反向抵消了 '+fmt(Math.abs(offset.c))+'。':''):'')+extra
-if(warn)summary+=english?' Coverage is incomplete.':' 存在缺失数据，请核对覆盖Scope。'
+if(warn)summary+=english?' Coverage is incomplete.':' 存在缺失数据，请核对覆盖范围。'
 if(sample||/simulated|模拟/i.test(source))summary=(english?'[Simulation] ':'【模拟】')+summary
 let available=dims.filter(i=>!filters.some(a=>a[0]==i)),max=Math.abs(records[0]?.c)||1
-$('app').innerHTML=`<div class="row head"><div><h1>Metric analysis</h1><div id="source" class="muted">${sample?'Sample · ':''}${esc(source)} ${R.length.toLocaleString()} rows</div></div><div class="space"></div><div class="tools"><select aria-label="Metric" onchange="M=+this.value;B=-1;render()">${opt(nums.map(i=>[i,nameOf(i)+(B>=0&&i==M?' / '+nameOf(B):'')]),M)}</select><button onclick="ratio()">∑ Formula</button><button onclick="period()">▣ ${iso(Z-N+1)} — ${iso(Z)} ⌄</button></div></div>
+$('app').innerHTML=`<div class="row head"><div><h1>Metric analysis</h1><div id="source" class="muted">${sample?'Sample · ':''}${esc(source)} ${R.length.toLocaleString()} rows</div></div><div class="space"></div><div class="tools"><select aria-label="Metric" onchange="resetAgent();M=+this.value;B=-1;render()">${opt(nums.map(i=>[i,nameOf(i)+(B>=0&&i==M?' / '+nameOf(B):'')]),M)}</select><button onclick="ratio()">∑ Formula</button><button onclick="period()">▣ ${iso(Z-N+1)} — ${iso(Z)} ⌄</button></div></div>
 ${filters.length?'<div class="row" style="margin-bottom:14px">'+filters.map(([i,v],j)=>'<button class="chip" onclick="dim=filters['+j+'][0];filters.splice('+j+',1);render()">'+esc(nameOf(i)+' · '+v)+' ×</button>').join('')+'<button class="plain" onclick="dim=filters[0][0];change()">Clear filters</button></div>':''}
 ${warn?'<p style="margin-bottom:12px;color:#a75716">Days with data · Previous '+days[0].size+'/'+N+', current '+days[1].size+'/'+N+' Skipped '+missing+' rows with invalid values and '+invalid+' rows with invalid dates. Totals exclude missing days.</p>':''}
+${agentPanel({rows:observations,fields:available.filter(i=>i!==M&&i!==B),groupKey:key,label:nameOf,ratio:B>=0,current:y,previous:x,delta,n:N,warning:warn,factors:fac,goal:agentGoal,first:preferred})}
 <div class="grid"><section><div class="row"><h2>${esc(metric)}</h2><div class="space"></div><small><span style="color:#3855ee">━</span> Current ┄ Previous</small></div>
 <div class="row"><strong>${unit+fmt(y)}</strong><span class="pill ${tone(delta)}">${delta&&x?delta>0?'↗ ':'↘ ':''}${pct(y,x)}</span></div><div class="muted">Previous ${iso(A-N+1)} — ${iso(A)} ${unit+fmt(x)} · Net change ${signed(delta)}</div>${chart(days)}</section>
 <aside><div class="row"><h2>✦ Executive summary</h2><div class="space"></div><button style="padding:4px 10px" onclick="english=!english;render()">${english?'Chinese':'English'}</button></div><p>${esc(summary)}</p><div class="row"><button class="active" onclick="copyText()">Copy summary</button><button onclick="window.print()">Print / PDF</button></div></aside></div>
@@ -81,10 +278,10 @@ a.forEach((b,i)=>{if(b!=null&&(N<35||a[i-1]==null))svg+='<circle cx="'+x(i)+'" c
 v[1].forEach((b,i)=>{if(i%Math.ceil(N/8)==0)svg+='<text x="'+x(i)+'" y="155" text-anchor="middle" font-size="12" fill="#77829a">'+iso(Z-N+1+i).slice(5)+'</text>';svg+='<rect x="'+(x(i)-257/Math.max(N-1,1))+'" width="'+514/Math.max(N-1,1)+'" height="140" fill="transparent"><title>'+iso(Z-N+1+i)+' '+fmt(b)+'&#10;'+iso(A-N+1+i)+' '+fmt(v[0][i])+'</title></rect>'})
 return svg+'</svg>'
 }
-function ratio(){modal(`<h2>Metric formula</h2><label>Sum of<select id="numer">${opt(nums.map(i=>[i,H[i]]),M)}</select></label><label>Divide by<select id="denom">${opt([[-1,'None (sum only)'],...nums.map(i=>[i,H[i]])],B)}</select></label><p>The app divides the two totals, for example total clicks divided by total impressions. Ratios appear as decimals. A dash means the denominator is zero.</p><br><button class="primary" onclick="M=+$('numer').value;B=+$('denom').value;$('modal').close();render()">Apply</button>`)}
+function ratio(){modal(`<h2>Metric formula</h2><label>Sum of<select id="numer">${opt(nums.map(i=>[i,H[i]]),M)}</select></label><label>Divide by<select id="denom">${opt([[-1,'None (sum only)'],...nums.map(i=>[i,H[i]])],B)}</select></label><p>The app divides the two totals, for example total clicks divided by total impressions. Ratios appear as decimals. A dash means the denominator is zero.</p><br><button class="primary" onclick="resetAgent();M=+$('numer').value;B=+$('denom').value;$('modal').close();render()">Apply</button>`)}
 function period(){modal(`<h2>Compare equal periods</h2><label>Current end date<input id="end" type="date" value="${iso(Z)}"></label><label>Days per period (1–366)<input id="length" type="number" value="${N}"></label><label>Previous end date (optional, defaults to the preceding period)<input id="prev" type="date" value="${A==Z-N?'':iso(A)}"></label><p id="err" class="down"></p><button class="primary" onclick="applyPeriod()">Apply</button>`)}
-function applyPeriod(){let n=+$('length').value,z=date($('end').value),a=$('prev').value?date($('prev').value):z-n;if(!Number.isInteger(n)||n<1||n>366||!Number.isFinite(z+a)||a>z-n)return $('err').textContent='Check the dates and duration. Periods cannot overlap.';N=n;Z=z;A=a;$('modal').close();render()}
-function help(){modal('<h2>Getting started</h2><p>Drop in an XLSX, CSV or TSV file with column names in the first row. Choose a date and a metric you can sum. Use daily records and remove subtotal rows. Dates can use YYYY-MM-DD, YYYYMMDD or the Excel 1900 date system.</p><br><p>Delta Desk compares the latest seven days with the previous seven. Short datasets use shorter periods. If the previous period has no records, the app compares the latest two dates with data.</p><br><h2>Reading the results</h2><p>Choose a dimension, then select a row to filter the analysis. Each dimension breaks down the same total change. Adding results across dimensions would double count it. An absent group contributes zero to that period’s sum. A dash indicates an unavailable value or a percentage change with a zero baseline.</p><br><p>For rates, open Formula and choose the raw numerator and denominator. Summing daily active users gives user-days.</p><br><h2>Ad revenue breakdown</h2><p>Revenue = requests × fill rate × show rate × eCPM ÷ 1,000. The app uses ad_requests, matched_requests, impressions and ad_revenue_usd. It replaces each previous value with its current value from left to right. The estimated contributions depend on that order and do not establish causation.</p><br><p>The sample contains 28 days of fictional ad activity generated for this demo. Imported data stays in memory on this device. Use a recent version of Edge or Chrome.</p>')}
+function applyPeriod(){let n=+$('length').value,z=date($('end').value),a=$('prev').value?date($('prev').value):z-n;if(!Number.isInteger(n)||n<1||n>366||!Number.isFinite(z+a)||a>z-n)return $('err').textContent='Check the dates and duration. Periods cannot overlap.';resetAgent();N=n;Z=z;A=a;$('modal').close();render()}
+function help(){modal('<h2>Ask the agent</h2><p>The local rule engine runs automatically. Try “Why did ad revenue drop last week?”, “Which day changed most?” or “Explain the change by platform”. Last week means seven days ending on the selected end date. Use the table for segment filters. Questions use keywords, not open-ended chat. See the investigation log for the scope and tests. Results describe associations and depend on the search order.</p><br><h2>Getting started</h2><p>Drop in an XLSX, CSV or TSV file with column names in the first row. Choose a date and a metric you can sum. Use daily records and remove subtotal rows. Dates can use YYYY-MM-DD, YYYYMMDD or the Excel 1900 date system.</p><br><p>Delta Desk compares the latest seven days with the previous seven. Short datasets use shorter periods. If the previous period has no records, the app compares the latest two dates with data.</p><br><h2>Reading the results</h2><p>Choose a dimension, then select a row to filter the analysis. Each dimension breaks down the same total change. Adding results across dimensions would double count it. An absent group contributes zero to that period’s sum. A dash indicates an unavailable value or a percentage change with a zero baseline.</p><br><p>For rates, open Formula and choose the raw numerator and denominator. Summing daily active users gives user-days.</p><br><h2>Ad revenue breakdown</h2><p>Revenue = requests × fill rate × show rate × eCPM ÷ 1,000. The app uses ad_requests, matched_requests, impressions and ad_revenue_usd. It replaces each previous value with its current value from left to right. The estimated contributions depend on that order and do not establish causation.</p><br><p>The sample contains 28 days of fictional ad activity generated for this demo. Imported data stays in memory on this device. Use a recent version of Edge or Chrome.</p>')}
 async function copyText(){try{await navigator.clipboard.writeText(summary);toast('Summary copied')}catch{modal('<textarea id="manual">'+esc(summary)+'</textarea>');$('manual').select()}}
 function downloadCSV(){let quote=v=>typeof v=='number'?v:'"'+String(v??'').replace(/^(?=\s*[=+@-])/,"'").replaceAll('"','""')+'"',data=[['Dimension','Group','Metric','Previous end date','Current end date','Days','Previous','Current','Contribution','Filters','Source'],...records.map(r=>[H[dim]||'All',r.key,H[M]+(B<0?'':' / '+H[B]),iso(A),iso(Z),N,r.a,r.b,r.c,filters.map(([i,v])=>H[i]+'='+v).join(', '),source])],a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv'}));a.download='Delta-'+iso(Z)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 async function unzip(bytes,format){return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format))).text()}
